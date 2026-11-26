@@ -138,6 +138,31 @@ meshio.write_points_cells("foo.vtk", points, cells)
 For both input and output, you can optionally specify the exact `file_format`
 (in case you would like to enforce ASCII over binary VTK, for example).
 
+#### Tetrahedral surface extraction
+
+A four-node tetrahedral volume mesh can be reduced to its outer triangle
+surface. Shared interior faces are discarded, and the triangle orientation is
+consistent and outward.
+
+```python
+import meshio
+
+volume = meshio.Mesh(
+    [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+    [("tetra", [[0, 1, 2, 3]])],
+    point_data={"temperature": [1.0, 2.0, 3.0, 4.0]},
+    cell_data={"material": [[7]]},
+)
+
+surface = meshio.extract_surface(volume)
+surface.write("surface.vtu")
+
+# Every surface triangle retains its source tetrahedron and cell data.
+triangle = surface.cells_dict["triangle"]
+parent_tetrahedron = surface.cell_data["surface:parent_cell"][0]
+material = surface.cell_data["material"][0]
+```
+
 #### Time series
 
 The [XDMF format](https://xdmf.org/index.php/XDMF_Model_and_Format) supports

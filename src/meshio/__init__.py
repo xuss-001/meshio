@@ -42,6 +42,7 @@ from ._helpers import (
     write_points_cells,
 )
 from ._mesh import CellBlock, Mesh
+from ._surface import extract_surface
 
 __all__ = [
     "abaqus",
@@ -80,6 +81,7 @@ __all__ = [
     "register_format",
     "deregister_format",
     "write_points_cells",
+    "extract_surface",
     "extension_to_filetypes",
     "Mesh",
     "CellBlock",

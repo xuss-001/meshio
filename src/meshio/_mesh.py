@@ -234,6 +234,12 @@ class Mesh:
     def copy(self):
         return copy.deepcopy(self)
 
+    def extract_surface(self, **kwargs):
+        """Extract the outer triangle surface of a tetrahedral mesh."""
+        from ._surface import extract_surface
+
+        return extract_surface(self, **kwargs)
+
     def write(self, path_or_buf, file_format: str | None = None, **kwargs):
         # avoid circular import
         from ._helpers import write
