@@ -32,6 +32,7 @@ from . import (
     xdmf,
 )
 from .__about__ import __version__
+from ._clip import clip_mesh, clip_plane, clip_triangle_mesh, clip_triangles
 from ._exceptions import ReadError, WriteError
 from ._helpers import (
     deregister_format,
@@ -80,6 +81,10 @@ __all__ = [
     "register_format",
     "deregister_format",
     "write_points_cells",
+    "clip_mesh",
+    "clip_triangle_mesh",
+    "clip_triangles",
+    "clip_plane",
     "extension_to_filetypes",
     "Mesh",
     "CellBlock",

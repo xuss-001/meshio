@@ -234,6 +234,28 @@ class Mesh:
     def copy(self):
         return copy.deepcopy(self)
 
+    def clip(
+        self, plane_origin=None, plane_normal=None, keep_side="positive", **kwargs
+    ):
+        """Clip the mesh with a plane and return a new triangle mesh."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, plane_origin, plane_normal, keep_side, **kwargs)
+
+    def clip_triangles(
+        self, plane_origin=None, plane_normal=None, keep_side="positive", **kwargs
+    ):
+        """Clip a triangle mesh with a plane and return a new mesh."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, plane_origin, plane_normal, keep_side, **kwargs)
+
+    def clip_plane(
+        self, plane_origin=None, plane_normal=None, keep_side="positive", **kwargs
+    ):
+        """Clip a triangle mesh with a plane and return a new mesh."""
+        return self.clip(plane_origin, plane_normal, keep_side, **kwargs)
+
     def write(self, path_or_buf, file_format: str | None = None, **kwargs):
         # avoid circular import
         from ._helpers import write
