@@ -234,6 +234,58 @@ class Mesh:
     def copy(self):
         return copy.deepcopy(self)
 
+    def clip(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    def clip_mesh(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    def clip_plane(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    def clip_with_plane(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    def cut_with_plane(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    def plane_clip(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    def slice_plane(self, *args, **kwargs):
+        """Cut this triangle mesh with a plane. See :func:`meshio.clip_mesh`."""
+        from ._clip import clip_mesh
+
+        return clip_mesh(self, *args, **kwargs)
+
+    cut = clip
+    cut_mesh = clip
+    cut_plane = clip
+    plane_cut = clip
+    slice = clip
+    slice_mesh = clip
+    slice_with_plane = clip
+    clip_triangle_mesh = clip
+    cut_triangle_mesh = clip
+
     def write(self, path_or_buf, file_format: str | None = None, **kwargs):
         # avoid circular import
         from ._helpers import write

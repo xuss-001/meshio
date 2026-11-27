@@ -138,6 +138,36 @@ meshio.write_points_cells("foo.vtk", points, cells)
 For both input and output, you can optionally specify the exact `file_format`
 (in case you would like to enforce ASCII over binary VTK, for example).
 
+#### Plane clipping
+
+Triangle meshes can be cut with a plane. Specify a point on the plane, its
+normal, and the side to keep (`"+"` is the side the normal points to). The
+result is a regular `meshio.Mesh` and can be written in any supported format.
+The cut is not capped.
+
+```python
+import meshio
+
+mesh = meshio.Mesh(
+    [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]],
+    [("triangle", [[0, 1, 2]])],
+    point_data={"color": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+    cell_data={"material": [[3]]},
+)
+
+cut = meshio.clip_mesh(
+    mesh,
+    plane_origin=[0.5, 0.0, 0.0],
+    plane_normal=[1.0, 0.0, 0.0],
+    keep_side="+",
+)
+
+# New points on cut edges interpolate point_data. Every output triangle keeps
+# the material of its source triangle and records it in
+# cut.cell_data["original_cell_index"].
+cut.write("cut.vtu")
+```
+
 #### Time series
 
 The [XDMF format](https://xdmf.org/index.php/XDMF_Model_and_Format) supports
